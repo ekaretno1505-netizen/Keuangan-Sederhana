@@ -1,0 +1,55 @@
+  <div class="col-lg-6">
+      <div class="card mb-4">
+          <div class="card-header py-3">
+              <h6 class="m-0 font-weight-bold text-primary">Pendapatan</h6>
+          </div>
+          <div class="card-body">
+          <?php
+          $namasumber=array();
+          $sumber1 = mysqli_query($koneksi,"SELECT * FROM ppsupir, supir  where ppsupir_supir = supir_id and ppsupir_jenis = 'Pendapatan'");
+          while ($row=mysqli_fetch_array($sumber1)){
+            
+            $nama_sumber[]=$row['supir_nama'];
+          }
+          $nama1 = $nama_sumber[2];
+          $nama2 = $nama_sumber[1];
+				
+          $hasil1=mysqli_query($koneksi,"SELECT * FROM ppsupir where ppsupir_supir = 1 and ppsupir_jenis = 'Pendapatan'");
+          while ($jumlah1=mysqli_fetch_array($hasil1)){
+          $arrayhasil1[] = $jumlah1['ppsupir_nominal'];
+          $jumlahhasil1 = array_sum($arrayhasil1);
+          }
+				
+          $hasil2=mysqli_query($koneksi,"SELECT * FROM ppsupir  where ppsupir_supir = 2 and ppsupir_jenis = 'Pendapatan'");
+          while ($jumlah2=mysqli_fetch_array($hasil2)){
+          $arrayhasil2[] = $jumlah2['ppsupir_nominal'];
+          $jumlahhasil2 = array_sum($arrayhasil2);
+          }
+
+          $sumber1 = mysqli_query($koneksi,"SELECT ppsupir_id FROM ppsupir where ppsupir_supir = 1 and ppsupir_jenis = 'Pendapatan'");
+          $sumber1text = mysqli_num_rows($sumber1);
+          $sumber1 = mysqli_num_rows($sumber1);
+          $sumber1 = $sumber1 * 10;
+          
+          $sumber2 = mysqli_query($koneksi,"SELECT ppsupir_id FROM ppsupir where ppsupir_supir = 2 and ppsupir_jenis = 'Pendapatan'");
+          $sumber2text = mysqli_num_rows($sumber2);
+          $sumber2 = mysqli_num_rows($sumber2);
+          $sumber2 = $sumber2 * 10;
+				
+				
+				
+					$no=1;
+				echo '
+                  <h4 class="small font-weight-bold">'.$nama1.'<span class="float-right">Rp. '.number_format($jumlahhasil1).'</span></h4>
+                  <div class="progress mb-4">
+                    <div class="progress-bar bg-danger" role="progressbar" style="width:'.$sumber1.'%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">'.$sumber1text.' Kali</div>
+                  </div>
+				  <h4 class="small font-weight-bold">'.$nama2.'<span class="float-right">Rp. '.number_format($jumlahhasil2).'</span></h4>
+                  <div class="progress mb-4">
+                    <div class="progress-bar bg-warning" role="progressbar" style="width:'.$sumber2.'%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">'.$sumber2text.' Kali</div>
+                  </div>';
+				  ?>
+            </div>
+      </div>
+    </div>
+    </div>
